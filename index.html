@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; display: flex; background: #1a202c; font-family: monospace; overflow: hidden; }
+        #output { width: 75vw; height: 100vh; background: #1e293b; color: #FFD700; padding: 20px; border: none; font-size: 18px; line-height: 1.5; resize: none; outline: none; }
+        #sidebar { width: 25vw; height: 100vh; background: #0f172a; border-left: 2px solid #FFD700; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        input { width: 90%; padding: 10px; background: #1e293b; border: 1px solid #FFD700; color: #FFD700; margin-bottom: 10px; font-size: 16px; }
+        button { width: 95%; padding: 10px; background: #FFD700; color: #0f172a; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <textarea id="output" readonly></textarea>
+    <div id="sidebar">
+        <h3 style="color: #FFD700;">COMMAND BOX</h3>
+        <input type="text" id="userInput" placeholder="Waiting for C++...">
+        <button onclick="sendToCpp()">SEND COMMAND</button>
+    </div>
+
+    <script>
+        window.inputReady = false;
+        window.lastInput = "";
+
+        function sendToCpp() {
+            window.lastInput = document.getElementById('userInput').value;
+            window.inputReady = true;
+        }
+
+        // Handle 'Enter' key
+        document.getElementById('userInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendToCpp();
+        });
+
+        var Module = {
+            print: (function() {
+                var element = document.getElementById('output');
+                return function(text) {
+                    element.value += text + "\n";
+                    element.scrollTop = element.scrollHeight;
+                };
+            })()
+        };
+    </script>
+    <script src="index.js"></script>
+</body>
+</html>
